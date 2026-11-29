@@ -1270,7 +1270,58 @@
   color: white;
   cursor: pointer;
 }
+/* FRAUDEXA LOGIN & SIGNUP BUTTONS */
+
+.links a[href="login.html"],
+.links a[href="register.html"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 21px;
+    margin-left: 10px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* LOGIN BUTTON */
+.links a[href="login.html"] {
+    color: #ffffff;
+    border: 1px solid #45d9e8;
+    background: rgba(69, 217, 232, 0.10);
+    box-shadow: 0 0 12px rgba(69, 217, 232, 0.12);
+}
+
+/* SIGN UP BUTTON */
+.links a[href="register.html"] {
+    color: #071326;
+    background: linear-gradient(110deg, #55e5ed, #9b9cff);
+    border: 1px solid transparent;
+    box-shadow: 0 4px 18px rgba(85, 229, 237, 0.25);
+}
+
+/* HOVER ANIMATION */
+.links a[href="login.html"]:hover,
+.links a[href="register.html"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px rgba(85, 229, 237, 0.45);
+}
+
+/* MOBILE FRIENDLY */
+@media (max-width: 600px) {
+    .links a[href="login.html"],
+    .links a[href="register.html"] {
+        margin: 8px 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
   </style>
+
 </head>
 
 <body>
