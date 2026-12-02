@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#080d18" name="theme-color"/>
+  <title>
+   FRAUDEXA | Security Dashboard
+  </title>
+  <style>
+   :root
+{
+  --bg:#080d18;
+  --panel:#101a2b;
+  --panel2:#142137;
+  --line:rgba(148,174,210,.13);
+  --text:#edf4ff;
+  --muted:#8292aa;
+  --blue:#36a8ff;
+  --cyan:#42e0dc;
+  --green:#42dfa1;
+  --red:#ff647c
+}
+*
+{
+  box-sizing:border-box
+}
+body
+{
+  margin:0;
+  background:radial-gradient(ellipse at 70% 0%,#122644 0%,transparent 42%),var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh
+}
+button
+{
+  font:inherit;
+  cursor:pointer
+}
+.app
+{
+  display:flex;
+  min-height:100vh
+}
+.sidebar
+{
+  width:245px;
+  background:rgba(8,15,28,.96);
+  border-right:1px solid var(--line);
+  padding:25px 16px;
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:10
+}
+.brand
+{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:0 10px 32px
+}
+.brand-icon
+{
+  width:39px;
+  height:39px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#168cf4,#42e0dc);
+  color:#04111e;
+  font-size:21px;
+  font-weight:900;
+  box-shadow:0 0 25px #168cf455
+}
+.brand-name
+{
+  font-size:19px;
+  font-weight:850;
+  letter-spacing:1.2px
+}
+.brand-name span
+{
+  color:var(--cyan)
+}
+.nav-label
+{
+  color:#62738d;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  padding:10px 12px
+}
+.nav-btn
+{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  border:1px solid transparent;
+  background:transparent;
+  color:#91a2bc;
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:5px;
+  text-align:left;
+  font-size:13px;
+  transition:.2s
+}
+.nav-btn:hover,.nav-btn.active
+{
+  background:#142a43;
+  color:#eaf7ff;
+  border-color:#2c78aa44
+}
+.nav-btn.active
+{
+  box-shadow:inset 3px 0 var(--cyan)
+}
+.nav-icon
+{
+  width:21px;
+  text-align:center;
+  font-size:17px
+}
+.sidebar-bottom
+{
+  margin-top:auto;
+  border-top:1px solid var(--line);
+  padding-top:18px
+}
+.upgrade
+{
+  background:linear-gradient(135deg,#12395a,#172c4b);
+  border:1px solid #287cb455;
+  border-radius:13px;
+  padding:15px;
+  margin:12px 3px 20px
+}
+.upgrade strong
+{
+  font-size:13px
+}
+.upgrade p
+{
+  color:#9db2ca;
+  font-size:11px;
+  line-height:1.5
+}
+.upgrade button
+{
+  width:100%;
+  background:var(--blue);
+  border:0;
+  border-radius:8px;
+  padding:9px;
+  color:#041322;
+  font-weight:800;
+  font-size:11px
+}
+.user-mini
+{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px;
+  overflow:hidden
+}
+.avatar
+{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#268fe8,#42e0dc);
+  display:grid;
+  place-items:center;
+  color:#061525;
+  font-weight:900;
+  flex-shrink:0
+}
+.user-mini strong
+{
+  display:block;
+  font-size:12px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap
+}
+.user-mini small
+{
+  color:var(--muted);
+  font-size:10px
+}
+.main
+{
+  margin-left:245px;
+  width:calc(100% - 245px);
+  padding:28px 34px 45px;
+  max-width:1700px
+}
+.topbar
+{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:32px
+}
+.topbar h1
+{
+  margin:0;
+  font-size:25px;
+  letter-spacing:-.5px
+}
+.topbar p
+{
+  color:var(--muted);
+  margin:7px 0 0;
+  font-size:12px
+}
+.top-actions
+{
+  display:flex;
+  align-items:center;
+  gap:10px
+}
+.status-pill
+{
+  border:1px solid #42dfa144;
+  color:var(--green);
+  background:#42dfa10c;
+  padding:9px 12px;
+  border-radius:30px;
+  font-size:11px
+}
+.icon-button
+{
+  background:var(--panel);
+  color:white;
+  border:1px solid var(--line);
+  width:39px;
+  height:39px;
+  border-radius:10px
+}
+.welcome
+{
+  background:linear-gradient(110deg,#112b47,#102137 65%,#102b37);
+  border:1px solid #3996c533;
+  border-radius:17px;
+  padding:25px;
+  margin-bottom:22px;
+  position:relative;
+  overflow:hidden
+}
+.welcome:after
+{
+  content:"◈";
+  position:absolute;
+  right:35px;
+  top:-35px;
+  font-size:160px;
+  color:#49d8eb12
+}
+.welcome h2
+{
+  margin:0 0 8px;
+  font-size:21px
+}
+.welcome p
+{
+  color:#a7bad1;
+  font-size:12px;
+  line-height:1.7;
+  max-width:550px;
+  margin:0
+}
+.welcome button,.primary-btn
+{
+  margin-top:18px;
+  border:0;
+  border-radius:9px;
+  background:linear-gradient(90deg,#299cff,#43d7dd);
+  color:#061524;
+  font-size:12px;
+  font-weight:850;
+  padding:11px 17px
+}
+.section-title
+{
+  font-size:14px;
+  margin:27px 0 13px;
+  font-weight:750
+}
+.stats
+{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px
+}
+.stat-card,.card
+{
+  background:linear-gradient(145deg,#111d30,#0e1828);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  min-width:0
+}
+.stat-top
+{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:11px;
+  gap:8px
+}
+.stat-symbol
+{
+  font-size:19px
+}
+.stat-value
+{
+  font-size:25px;
+  font-weight:850;
+  margin:16px 0 6px
+}
+.stat-note
+{
+  color:var(--muted);
+  font-size:10px
+}
+.content-grid
+{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:15px;
+  margin-top:15px
+}
+.card h3
+{
+  margin:0;
+  font-size:14px
+}
+.card-sub
+{
+  color:var(--muted);
+  font-size:11px;
+  margin:7px 0 18px
+}
+.empty
+{
+  border:1px dashed #526a854d;
+  border-radius:12px;
+  text-align:center;
+  padding:27px 15px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7
+}
+.empty-icon
+{
+  font-size:28px;
+  margin-bottom:9px
+}
+.quick-actions
+{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px
+}
+.quick
+{
+  background:#14253b;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:15px 10px;
+  color:white;
+  text-align:center;
+  transition:.2s
+}
+.quick:hover
+{
+  border-color:var(--blue);
+  transform:translateY(-2px)
+}
+.quick div
+{
+  font-size:22px;
+  margin-bottom:9px
+}
+.quick strong
+{
+  display:block;
+  font-size:11px
+}
+.quick small
+{
+  color:var(--muted);
+  font-size:9px
+}
+.account-row
+{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12px
+}
+.account-row:last-child
+{
+  border:0
+}
+.account-row span
+{
+  color:var(--muted)
+}
+.account-row strong
+{
+  text-align:right;
+  overflow-wrap:anywhere
+}
+.view
+{
+  display:none
+}
+.view.active
+{
+  display:block
+}
+.loading
+{
+  position:fixed;
+  inset:0;
+  background:#080d18;
+  display:grid;
+  place-items:center;
+  z-index:99;
+  color:var(--cyan);
+  font-size:14px
+}
+.mobile-menu
+{
+  display:none
+}
+.notice
+{
+  display:none;
+  margin:0 0 15px;
+  padding:12px 14px;
+  border-radius:10px;
+  background:#ff647c14;
+  border:1px solid #ff647c44;
+  color:#ffc0cb;
+  font-size:12px
+}
+@media(max-width:1050px)
+{
+  .stats
+  {
+    grid-template-columns:repeat(2,1fr)
+  }
+  .main
+  {
+    padding:24px 20px
+  }
+}
+@media(max-width:700px)
+{
+  .sidebar
+  {
+    width:255px;
+    transform:translateX(-100%);
+    transition:.25s;
+    box-shadow:15px 0 50px #0008
+  }
+  .sidebar.open
+  {
+    transform:translateX(0)
+  }
+  .main
+  {
+    margin:0;
+    width:100%;
+    padding:20px 15px 35px
+  }
+  .mobile-menu
+  {
+    display:inline-block
+  }
+  .topbar
+  {
+    align-items:flex-start
+  }
+  .topbar h1
+  {
+    font-size:21px
+  }
+  .status-pill
+  {
+    display:none
+  }
+  .content-grid
+  {
+    grid-template-columns:1fr
+  }
+  .quick-actions
+  {
+    grid-template-columns:repeat(3,1fr)
+  }
+  .welcome
+  {
+    padding:20px
+  }
+  .welcome:after
+  {
+    right:-20px;
+    font-size:110px
+  }
+}
+@media(max-width:390px)
+{
+  .stats
+  {
+    gap:9px
+  }
+  .stat-card
+  {
+    padding:13px
+  }
+  .stat-value
+  {
+    font-size:21px
+  }
+  .quick
+  {
+    padding:12px 5px
+  }
+}
+  </style>
+ </head>
+ <body>
+  <div class="loading" id="loading">
+   FRAUDEXA · Securing your session...
+  </div>
+  <div class="app">
+   <aside class="sidebar" id="sidebar">
+    <div class="brand">
+     <div class="brand-icon">
+      F
+     </div>
+     <div class="brand-name">
+      FRAU
+      <span>
+       DEXA
+      </span>
+     </div>
+    </div>
+    <div class="nav-label">
+     WORKSPACE
+    </div>
+    <button class="nav-btn active" data-view="overview">
+     <span class="nav-icon">
+      ▦
+     </span>
+     Overview
+    </button>
+    <button class="nav-btn" data-view="history">
+     <span class="nav-icon">
+      ◷
+     </span>
+     Scan History
+    </button>
+    <button class="nav-btn" data-view="account">
+     <span class="nav-icon">
+      ◎
+     </span>
+     My Account
+    </button>
+    <div class="nav-label" style="margin-top:20px">
+     SECURITY TOOLS
+    </div>
+    <button class="nav-btn" id="openScanner">
+     <span class="nav-icon">
+      ⌕
+     </span>
+     Open Scanner
+    </button>
+    <div class="sidebar-bottom">
+     <div class="upgrade">
+      <strong>
+       Upgrade your protection
+      </strong>
+      <p>
+       Explore premium FRAUDEXA plans and advanced security tools.
+      </p>
+      <button id="upgradeBtn">
+       Explore Plans →
+      </button>
+     </div>
+     <div class="user-mini">
+      <div class="avatar" id="avatar">
+       F
+      </div>
+      <div style="min-width:0">
+       <strong id="sideName">
+        Loading account
+       </strong>
+       <small id="sidePlan">
+        Checking plan...
+       </small>
+      </div>
+     </div>
+    </div>
+   </aside>
+   <main class="main">
+    <header class="topbar">
+     <div style="display:flex;align-items:center;gap:12px">
+      <button class="icon-button mobile-menu" id="menuBtn">
+       ☰
+      </button>
+      <div>
+       <h1 id="pageTitle">
+        Security Overview
+       </h1>
+       <p id="pageSubtitle">
+        Your personal fraud protection workspace
+       </p>
+      </div>
+     </div>
+     <div class="top-actions">
+      <span class="status-pill">
+       ● Account signed in
+      </span>
+      <button class="icon-button" id="logoutBtn" title="Logout">
+       ↗
+      </button>
+     </div>
+    </header>
+    <div class="notice" id="dashboardNotice">
+    </div>
+    <section class="view active" id="overview">
+     <div class="welcome">
+      <h2>
+       Welcome back,
+       <span id="welcomeName">
+        there
+       </span>
+       👋
+      </h2>
+      <p>
+       Stay alert. Check suspicious messages, links and images before you trust them. Your security workspace is ready.
+      </p>
+      <button id="startScan">
+       Start a Security Scan →
+      </button>
+     </div>
+     <div class="section-title">
+      YOUR SECURITY SNAPSHOT
+     </div>
+     <div class="stats">
+      <div class="stat-card">
+       <div class="stat-top">
+        <span>
+         Account Plan
+        </span>
+        <span class="stat-symbol">
+         ◇
+        </span>
+       </div>
+       <div class="stat-value" id="planValue">
+        —
+       </div>
+       <div class="stat-note">
+        Current account plan
+       </div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-top">
+        <span>
+         Subscription
+        </span>
+        <span class="stat-symbol">
+         ◉
+        </span>
+       </div>
+       <div class="stat-value" id="subscriptionValue">
+        —
+       </div>
+       <div class="stat-note">
+        Account subscription status
+       </div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-top">
+        <span>
+         Scan History
+        </span>
+        <span class="stat-symbol">
+         ⌕
+        </span>
+       </div>
+       <div class="stat-value" id="scanCount">
+        0
+       </div>
+       <div class="stat-note">
+        Saved scans (when history is connected)
+       </div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-top">
+        <span>
+         Profile
+        </span>
+        <span class="stat-symbol">
+         ✓
+        </span>
+       </div>
+       <div class="stat-value" style="color:var(--green)">
+        Active
+       </div>
+       <div class="stat-note">
+        Firebase authenticated session
+       </div>
+      </div>
+     </div>
+     <div class="section-title">
+      QUICK SECURITY TOOLS
+     </div>
+     <div class="card">
+      <div class="quick-actions">
+       <button class="quick" id="messageScan">
+        <div>
+         ✉
+        </div>
+        <strong>
+         Message Check
+        </strong>
+        <small>
+         Suspicious text
+        </small>
+       </button>
+       <button class="quick" id="linkScan">
+        <div>
+         ↗
+        </div>
+        <strong>
+         Link Check
+        </strong>
+        <small>
+         Suspicious URLs
+        </small>
+       </button>
+       <button class="quick" id="imageScan">
+        <div>
+         ▧
+        </div>
+        <strong>
+         Image Check
+        </strong>
+        <small>
+         Screenshot analysis
+        </small>
+       </button>
+      </div>
+     </div>
+     <div class="content-grid">
+      <div class="card">
+       <h3>
+        Recent Scan Activity
+       </h3>
+       <p class="card-sub">
+        Your latest security checks
+       </p>
+       <div class="empty">
+        <div class="empty-icon">
+         ⌕
+        </div>
+        Scan history connection is not enabled yet.
+        <br/>
+        Once the backend saves scan records, they can appear here.
+       </div>
+      </div>
+      <div class="card">
+       <h3>
+        Account Information
+       </h3>
+       <p class="card-sub">
+        Your registered FRAUDEXA account
+       </p>
+       <div class="account-row">
+        <span>
+         Name
+        </span>
+        <strong id="accountName">
+         —
+        </strong>
+       </div>
+       <div class="account-row">
+        <span>
+         Email
+        </span>
+        <strong id="accountEmail">
+         —
+        </strong>
+       </div>
+       <div class="account-row">
+        <span>
+         Plan
+        </span>
+        <strong id="accountPlan">
+         —
+        </strong>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="view" id="history">
+     <div class="card">
+      <h3>
+       Scan History
+      </h3>
+      <p class="card-sub">
+       Your previous message, link and image checks
+      </p>
+      <div class="empty">
+       <div class="empty-icon">
+        ◷
+       </div>
+       No synced scan history is available yet.
+       <br/>
+       History will show here after secure backend integration.
+      </div>
+     </div>
+    </section>
+    <section class="view" id="account">
+     <div class="card">
+      <h3>
+       My Account
+      </h3>
+      <p class="card-sub">
+       Your Firebase account details
+      </p>
+      <div class="account-row">
+       <span>
+        Full name
+       </span>
+       <strong id="profileName">
+        —
+       </strong>
+      </div>
+      <div class="account-row">
+       <span>
+        Email address
+       </span>
+       <strong id="profileEmail">
+        —
+       </strong>
+      </div>
+      <div class="account-row">
+       <span>
+        Mobile
+       </span>
+       <strong id="profileMobile">
+        —
+       </strong>
+      </div>
+      <div class="account-row">
+       <span>
+        Plan
+       </span>
+       <strong id="profilePlan">
+        —
+       </strong>
+      </div>
+      <div class="account-row">
+       <span>
+        Subscription
+       </span>
+       <strong id="profileStatus">
+        —
+       </strong>
+      </div>
+      <button class="primary-btn" id="accountLogout">
+       Logout
+      </button>
+     </div>
+    </section>
+   </main>
+  </div>
+  <script type="module">
+   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBNSTDIceQCupazPl4ZbzR4OFN64RVQgTY",
+      authDomain: "fraudexa-15d6a.firebaseapp.com",
+      projectId: "fraudexa-15d6a",
+      storageBucket: "fraudexa-15d6a.firebasestorage.app",
+      messagingSenderId: "891490763035",
+      appId: "1:891490763035:web:15c654ed5946910ecc93be",
+      measurementId: "G-X3K8MDGV7W"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const loading = document.getElementById("loading");
+    const notice = document.getElementById("dashboardNotice");
+
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value ?? "—";
+    }
+
+    function showNotice(message) {
+      notice.textContent = message;
+      notice.style.display = "block";
+    }
+
+    function showPage(view) {
+      document.querySelectorAll(".view").forEach(section => section.classList.toggle("active", section.id === view));
+      document.querySelectorAll(".nav-btn[data-view]").forEach(button => button.classList.toggle("active", button.dataset.view === view));
+      const titles = {
+        overview: ["Security Overview", "Your personal fraud protection workspace"],
+        history: ["Scan History", "Review your security activity"],
+        account: ["My Account", "Manage your account information"]
+      };
+      setText("pageTitle", titles[view][0]);
+      setText("pageSubtitle", titles[view][1]);
+      document.getElementById("sidebar").classList.remove("open");
+    }
+
+    document.querySelectorAll(".nav-btn[data-view]").forEach((button) => {
+      button.addEventListener("click", () => showPage(button.dataset.view));
+    });
+    document.getElementById("menuBtn").addEventListener("click", () => document.getElementById("sidebar").classList.toggle("open"));
+
+    function goToScanner() { window.location.href = "index.html"; }
+    ["openScanner", "startScan", "messageScan", "linkScan", "imageScan"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", goToScanner);
+    });
+    document.getElementById("upgradeBtn").addEventListener("click", () => window.location.href = "index.html#pricing");
+
+    async function logout() {
+      try { await signOut(auth); window.location.replace("login.html"); }
+      catch (error) { console.error("Logout error:", error); alert("Logout failed. Please try again."); }
+    }
+    document.getElementById("logoutBtn").addEventListener("click", logout);
+    document.getElementById("accountLogout").addEventListener("click", logout);
+
+    // ==================== AUTH & USER PROFILE ====================
+    onAuthStateChanged(auth, async user => {
+      if (!user) {
+        window.location.replace("login.html?next=dashboard.html");
+        return;
+      }
+      try {
+        const snapshot = await getDoc(doc(db, "users", user.uid));
+        const profile = snapshot.exists() ? snapshot.data() : {};
+        const name = profile.name || user.displayName || "FRAUDEXA User";
+        const email = profile.email || user.email || "—";
+        const mobile = profile.mobile || "Not added";
+        const plan = profile.plan || "free";
+        const subscription = profile.subscriptionStatus || "inactive";
+
+        setText("welcomeName", name);
+        setText("sideName", name);
+        setText("sidePlan", plan.toUpperCase() + " PLAN");
+        setText("avatar", name.trim().charAt(0).toUpperCase() || "F");
+        setText("planValue", plan.toUpperCase());
+        setText("subscriptionValue", subscription.toUpperCase());
+        setText("accountName", name);
+        setText("accountEmail", email);
+        setText("accountPlan", plan.toUpperCase());
+        setText("profileName", name);
+        setText("profileEmail", email);
+        setText("profileMobile", mobile);
+        setText("profilePlan", plan.toUpperCase());
+        setText("profileStatus", subscription.toUpperCase());
+        if (!snapshot.exists()) showNotice("Your Firebase login is active, but a user profile document was not found in Firestore yet.");
+      } catch (error) {
+        console.error("Dashboard profile load error:", error);
+        showNotice("We could not load your Firestore profile. Check your internet connection and Firestore security rules.");
+      } finally {
+        loading.style.display = "none";
+      }
+    });
+  </script>
+ </body>
+</html>
