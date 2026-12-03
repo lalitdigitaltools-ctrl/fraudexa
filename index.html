@@ -7,6 +7,19 @@
   <meta name="theme-color" content="#070b16">
   <meta name="description" content="Fraudexa helps you identify suspicious messages, links and images.">
   <title>Fraudexa — Know Before You Trust</title>
+  <link rel="canonical" href="https://fraudexa.in/">
+
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="FRAUDEXA – India's Scam Detection Platform">
+<meta property="og:description" content="Identify suspicious links, messages and potential online scams with FRAUDEXA. Know Before You Trust.">
+<meta property="og:url" content="https://fraudexa.in/">
+<meta property="og:site_name" content="FRAUDEXA">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FRAUDEXA – Know Before You Trust">
+<meta name="twitter:description" content="Stay alert. Identify suspicious online activity with FRAUDEXA.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
@@ -102,6 +115,24 @@
     .links a:hover {
       color: var(--cyan)
     }
+.links a.dashboard-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border: 1px solid rgba(79, 209, 255, 0.35);
+  border-radius: 12px;
+  background: rgba(45, 180, 220, 0.12);
+  color: var(--cyan);
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.links a.dashboard-link:hover {
+  background: rgba(45, 180, 220, 0.22);
+  color: white;
+  transform: translateY(-1px);
+}
 
     .navright {
       display: flex;
@@ -1327,8 +1358,12 @@
 <body>
   <header class="wrap nav"><a class="brand" href="#"><span class="logo">F</span> FRAUDEXA</a>
     <nav class="links" id="links"><a href="#checker">Scam Checker</a><a href="#features">Features</a><a
-        href="#radar">Scam Radar</a><a href="#rescue">Scam Rescue</a>
-<a href="login.html">Log In</a>
+        
+      href="#radar">Scam Radar</a><a href="#rescue">Scam Rescue</a>
+<a href="dashboard.html" class="dashboard-link">
+  <span>▦</span> Dashboard
+</a>
+      <a href="login.html">Log In</a>
 <a href="register.html">Sign Up</a>
 </nav>
     <div class="navright"><div class="account-menu" id="accountMenu" hidden>

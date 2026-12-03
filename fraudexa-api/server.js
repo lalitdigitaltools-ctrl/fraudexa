@@ -4,8 +4,17 @@ const dotenv = require("dotenv");
 const OpenAI = require("openai");
 const multer = require("multer");
 const Razorpay = require("razorpay");
-
 dotenv.config();
+const { initializeApp, cert } = require("firebase-admin/app");
+const { getFirestore } = require("firebase-admin/firestore");
+
+const serviceAccount = require("./config/serviceAccountKey.json");
+
+initializeApp({
+  credential: cert(serviceAccount)
+});
+
+const db = getFirestore();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -39,6 +48,26 @@ app.get("/", (req, res) => {
         status: "online",
         message: "Fraudexa API is running"
     });
+});
+// Firebase connection test
+app.get("/api/firebase-test", async (req, res) => {
+  try {
+    await db.collection("system").doc("connection-test").set({
+      status: "connected",
+      checkedAt: new Date()
+    });
+
+    res.json({
+      success: true,
+      message: "Firebase Firestore connected successfully"
+    });
+  } catch (error) {
+    console.error("Firebase test error:", error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
 });
 
 // Multilingual rule-based Free Scam Checker
