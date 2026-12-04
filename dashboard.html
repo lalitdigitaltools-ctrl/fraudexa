@@ -892,8 +892,13 @@ button
   <script type="module">
    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
-    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
-
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
     const firebaseConfig = {
       apiKey: "AIzaSyBNSTDIceQCupazPl4ZbzR4OFN64RVQgTY",
       authDomain: "fraudexa-15d6a.firebaseapp.com",
@@ -959,7 +964,23 @@ button
       }
       try {
         const snapshot = await getDoc(doc(db, "users", user.uid));
-        const profile = snapshot.exists() ? snapshot.data() : {};
+        let profile;
+
+if (snapshot.exists()) {
+  profile = snapshot.data();
+} else {
+  profile = {
+    uid: user.uid,
+    name: user.displayName || "FRAUDEXA User",
+    email: user.email || "",
+    mobile: "Not added",
+    plan: "free",
+    subscriptionStatus: "inactive",
+    createdAt: serverTimestamp()
+  };
+
+  await setDoc(doc(db, "users", user.uid), profile);
+}
         const name = profile.name || user.displayName || "FRAUDEXA User";
         const email = profile.email || user.email || "—";
         const mobile = profile.mobile || "Not added";
