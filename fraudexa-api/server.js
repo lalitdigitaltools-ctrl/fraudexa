@@ -4,6 +4,8 @@ const dotenv = require("dotenv");
 const OpenAI = require("openai");
 const multer = require("multer");
 const Razorpay = require("razorpay");
+const Tesseract = require("tesseract.js");
+
 dotenv.config();
 const { initializeApp, cert } = require("firebase-admin/app");
 const { getFirestore } = require("firebase-admin/firestore");
@@ -69,10 +71,21 @@ app.get("/api/firebase-test", async (req, res) => {
   }
 });
 
-// Multilingual rule-based Free Scam Checker
-app.post("/api/analyze-free", upload.none(), (req, res) => {
-    const originalMessage = String(req.body.message || "");
-    const message = originalMessage.toLowerCase().normalize("NFC").trim();
+
+app.post("/api/analyze-free", upload.single("image"), async (req, res) => {
+   const originalMessage = String(req.body.message || "");
+
+let extractedText = "";
+
+if (req.file) {
+    const result = await Tesseract.recognize(req.file.buffer, "eng");
+    extractedText = result.data.text || "";
+}
+
+const message = (originalMessage + " " + extractedText)
+    .toLowerCase()
+    .normalize("NFC")
+    .trim();
 
     if (!message) {
         return res.status(400).json({
@@ -158,14 +171,22 @@ app.post("/api/analyze-free", upload.none(), (req, res) => {
         .filter(rule => rule.words.some(word => message.includes(word)))
         .map(rule => rule.reason);
 
-    const risk =
-        reasons.length >= 2 ? "HIGH" :
-        reasons.length === 1 ? "SUSPICIOUS" :
-        "LOW";
+    const score =
+    reasons.length >= 3 ? 85 :
+    reasons.length === 2 ? 65 :
+    reasons.length === 1 ? 35 :
+    10;
+
+const risk =
+    score >= 76 ? "CRITICAL" :
+    score >= 51 ? "HIGH" :
+    score >= 21 ? "MODERATE" :
+    "LOW";
 
     return res.json({
         success: true,
         mode: "free-rule-based-check",
+        score,
         risk,
         reasons: reasons.length
             ? reasons

@@ -1351,8 +1351,229 @@
         box-sizing: border-box;
     }
 }
+/* FRAUDEXA Premium Result Dashboard */
+.fx-dashboard {
+  background: #07121b;
+  color: #eaf5f2;
+  padding: 20px;
+  border: 1px solid #173b3a;
+  border-radius: 22px;
+  box-shadow: 0 12px 40px #0008;
+  margin-top: 20px;
+}
+
+.fx-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.fx-brand {
+  color: #36e99a;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.fx-top h2 {
+  margin: 8px 0 4px;
+  font-size: 22px;
+}
+
+.fx-top p,
+.fx-score-panel p {
+  color: #9aafb5;
+  font-size: 13px;
+}
+
+.fx-live {
+  color: #39e99c;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.fx-score-panel {
+  text-align: center;
+  padding: 22px 12px;
+  border: 1px solid #17463c;
+  border-radius: 20px;
+  background: radial-gradient(circle at center, #10352d, #091923 70%);
+}
+
+.fx-gauge {
+  width: 220px;
+  height: 220px;
+  max-width: 100%;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(
+    var(--gauge-color) calc(var(--score) * 1%),
+    #20343d 0
+  );
+  box-shadow: 0 0 28px color-mix(in srgb, var(--gauge-color), transparent 65%);
+  position: relative;
+}
+
+.fx-gauge::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: #081721;
+  border: 1px solid #24413f;
+}
+
+.fx-gauge-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.fx-gauge-inner span {
+  color: #9bb5b5;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.fx-gauge-inner strong {
+  color: var(--gauge-color);
+  font-size: 48px;
+  line-height: 1;
+}
+
+.fx-gauge-inner small {
+  font-size: 18px;
+  color: #a9c2c1;
+}
+
+.fx-no-score {
+  padding: 45px 10px;
+  color: #ffbd4a;
+  font-weight: 700;
+}
+
+.fx-risk-badge {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-weight: 800;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.fx-risk-badge.high {
+  color: #ff6478;
+  background: #421b29;
+}
+
+.fx-risk-badge.medium {
+  color: #ffc65a;
+  background: #44351b;
+}
+
+.fx-risk-badge.low {
+  color: #42efa2;
+  background: #123b2d;
+}
+
+.fx-score-panel h3 {
+  font-size: 17px;
+  margin: 8px 0;
+}
+
+.fx-section {
+  background: #0c1d28;
+  border: 1px solid #1c3943;
+  padding: 17px;
+  border-radius: 15px;
+  margin-top: 15px;
+}
+
+.fx-section h3 {
+  font-size: 15px;
+  margin: 0 0 12px;
+  color: #45e6a0;
+}
+
+.fx-section p,
+.fx-section li {
+  color: #c3d3d5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.fx-section ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+.fx-advice {
+  border-color: #167c55;
+}
+
+.fx-warning {
+  border-color: #80632b;
+}
+
+.fx-warning h3 {
+  color: #ffc65a;
+}
+
+.fx-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.fx-actions button {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 8px;
+  border: 1px solid #2b8062;
+  border-radius: 12px;
+  background: #123c30;
+  color: #53efa8;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fx-actions button:active {
+  transform: scale(.97);
+}
+
+.fx-footer {
+  text-align: center;
+  color: #718b91;
+  font-size: 10px;
+  margin: 20px 0 0;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 420px) {
+  .fx-dashboard {
+    padding: 13px;
+  }
+
+  .fx-gauge {
+    width: 190px;
+    height: 190px;
+  }
+
+  .fx-actions {
+    flex-direction: column;
+  }
+}
+
   </style>
 
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8969617369516532"
+     crossorigin="anonymous"></script>
 </head>
 
 <body>
@@ -1538,7 +1759,152 @@ import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/fi
     document.querySelectorAll(".tab").forEach(t => t.onclick = () => { mode = t.dataset.mode; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t)); $("messagePanel").hidden = mode !== "message"; $("imagePanel").hidden = mode !== "image"; $("result").classList.remove("show") });
     function safe(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])) }
     function val(o, keys) { for (const k of keys) if (o && o[k] != null) return o[k]; return "" }
-    function showResult(d) { const risk = String(val(d, ["risk", "risk_level", "level", "severity", "status"]) || "Analysis complete"), r = risk.toLowerCase(), cls = /(high|danger|malicious|scam|critical)/.test(r) ? "high" : /(medium|suspicious|warning|moderate)/.test(r) ? "medium" : "", title = val(d, ["title", "verdict", "result", "message"]) || "Analysis complete", ex = val(d, ["explanation", "reason", "details", "analysis", "description", "summary"]), advice = val(d, ["recommendation", "advice", "next_steps", "action"]); $("result").innerHTML = `<div class="rhead"><b>${safe(title)}</b><span class="badge ${cls}">${safe(risk)}</span></div>${ex ? `<p>${safe(ex)}</p>` : ""}${advice ? `<p><b>Recommended action:</b> ${safe(advice)}</p>` : ""}<p class="hint">Automated analysis can be wrong. Do not rely on this result alone for financial decisions.</p>`; $("result").classList.add("show") }
+    function showResult(d) {
+  const scoreValue = val(d, ["score", "riskScore", "risk_score"]);
+  const score = Number(scoreValue);
+  const hasScore = scoreValue !== "" &&
+    scoreValue !== null &&
+    Number.isFinite(score) &&
+    score >= 0 &&
+    score <= 100;
+
+  const risk = String(
+    val(d, ["risk", "risk_level", "level", "severity", "status"])
+    || "Analysis Complete"
+  );
+
+  const level = hasScore
+    ? score >= 76 ? "CRITICAL"
+      : score >= 51 ? "HIGH"
+      : score >= 21 ? "MODERATE" : "LOW"
+    : risk.toUpperCase();
+
+  const cls = /critical|high|danger|malicious|scam/.test(level.toLowerCase())
+    ? "high"
+    : /medium|moderate|suspicious|warning/.test(level.toLowerCase())
+      ? "medium" : "low";
+
+  const title = val(d, ["title", "verdict", "result", "message"])
+    || "FRAUDEXA Security Analysis";
+
+  const explanation = val(d, [
+    "explanation", "reason", "details", "analysis",
+    "description", "summary"
+  ]);
+
+  const advice = val(d, [
+    "recommendation", "advice", "next_steps", "action"
+  ]);
+
+  const rawReasons = d.reasons;
+  const reasons = Array.isArray(rawReasons)
+    ? rawReasons
+    : rawReasons ? [rawReasons] : [];
+
+  const safeList = items => items.map(item =>
+    `<li>${safe(item)}</li>`
+  ).join("");
+
+  const scoreMarkup = hasScore
+    ? `<div class="fx-gauge" style="--score:${score};--gauge-color:${cls === "high" ? "#ff526b" : cls === "medium" ? "#ffbd4a" : "#35e89a"}">
+         <div class="fx-gauge-inner">
+           <span>RISK SCORE</span>
+           <strong>${score}<small>/100</small></strong>
+           <span>FRAUDEXA SCORE</span>
+         </div>
+       </div>`
+    : `<div class="fx-no-score">Score unavailable<br><small>Insufficient scoring data</small></div>`;
+
+  const reportText = [
+    "FRAUDEXA SECURITY REPORT",
+    `Risk Score: ${hasScore ? score + "/100" : "Unavailable"}`,
+    `Risk Level: ${level}`,
+    `Result: ${title}`,
+    `Analysis: ${explanation || "No additional details available."}`,
+    "Risk Signals:",
+    ...(reasons.length ? reasons : ["No specific signals returned."]),
+    `Recommended Action: ${advice || "Verify independently before taking action."}`,
+    "Note: Automated analysis is not a guarantee of safety."
+  ].join("\n");
+
+  $("result").innerHTML = `
+    <div class="fx-dashboard">
+      <div class="fx-top">
+        <div>
+          <span class="fx-brand">🛡 FRAUDEXA</span>
+          <h2>Security Report</h2>
+          <p>Scan analysis and risk intelligence</p>
+        </div>
+        <span class="fx-live">● ANALYSIS</span>
+      </div>
+
+      <section class="fx-score-panel">
+        ${scoreMarkup}
+        <span class="fx-risk-badge ${cls}">${safe(level)} RISK</span>
+        <h3>${safe(title)}</h3>
+        <p>${safe(explanation || "No additional explanation was returned.")}</p>
+      </section>
+
+      <section class="fx-section">
+        <h3>⚠ Risk Signals</h3>
+        ${reasons.length
+          ? `<ul>${safeList(reasons)}</ul>`
+          : `<p>No specific warning signals were returned by this scan.</p>`}
+      </section>
+
+      <section class="fx-section">
+        <h3>🔍 Detailed Analysis</h3>
+        <p>${safe(explanation || "Detailed analysis is unavailable.")}</p>
+      </section>
+
+      <section class="fx-section fx-advice">
+        <h3>✓ Recommended Action</h3>
+        <p>${safe(advice || "Verify the sender, source and website independently before proceeding.")}</p>
+      </section>
+
+      <section class="fx-section fx-warning">
+        <h3>Important Safety Note</h3>
+        <p>Automated checks can miss scams or flag legitimate content. A low score does not guarantee safety. Never share OTPs, passwords or banking PINs.</p>
+      </section>
+
+      <div class="fx-actions">
+        <button type="button" id="fxSave">↓ Save Report</button>
+        <button type="button" id="fxShare">↗ Share Report</button>
+      </div>
+      <p class="fx-footer">FRAUDEXA • Stay Alert. Stay Protected.</p>
+    </div>
+  `;
+
+  $("result").classList.add("show");
+
+  document.getElementById("fxSave").onclick = () => {
+    const blob = new Blob([reportText], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "FRAUDEXA-Security-Report.txt";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  document.getElementById("fxShare").onclick = async () => {
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: "FRAUDEXA Security Report",
+          text: reportText
+        });
+      } else {
+        await navigator.clipboard.writeText(reportText);
+        alert("Report copied. You can now share it.");
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        alert("Unable to share. Please try again.");
+      }
+    }
+  };
+}
     $("analyze").onclick = async () => { const msg = $("message").value.trim(), file = $("image").files[0]; if (mode === "message" && !msg) { $("message").focus(); return } if (mode === "image" && !file) return; const form = new FormData(); if (msg) form.append("message", msg); if (mode === "image" && file) form.append("image", file); const b = $("analyze"); b.disabled = true; b.textContent = "Analyzing…"; $("result").innerHTML = "Connecting to Fraudexa analysis service…"; $("result").classList.add("show"); try { const res = await fetch(API + (mode === "image" ? "/api/analyze" : "/api/analyze-free"), { method: "POST", body: form }); const raw = await res.text(); let data; try { data = JSON.parse(raw) } catch { data = { message: raw } } if (!res.ok) throw Error(val(data, ["error", "message"]) || `Server error (${res.status})`); showResult(data) } catch (e) { $("result").innerHTML = `<b style="color:var(--red)">Analysis could not be completed.</b><p>${safe(e.message || "Please try again later.")}</p><p class="hint">The backend may be waking up or temporarily unavailable. Retry in a moment.</p>` } finally { b.disabled = false; b.textContent = "Analyze now →" } };
     async function radar() { const box = $("alerts"); box.innerHTML = '<div class="empty">Loading alerts…</div>'; try { const res = await fetch(API + "/api/scam-radar?radiusKm=50"); if (!res.ok) throw Error(`Server error (${res.status})`); const d = await res.json(), arr = Array.isArray(d) ? d : (d.alerts || d.reports || []); $("count").textContent = arr.length; $("high").textContent = arr.filter(a => /high|critical/i.test(String(a.risk || a.severity || a.level || ""))).length; if (!arr.length) { box.innerHTML = '<div class="empty">No alerts were returned right now.<br><small>This does not mean there are no scams in your area.</small></div>'; return } box.innerHTML = arr.slice(0, 12).map(a => { const name = val(a, ["title", "type", "scamType", "category"]) || "Reported suspicious activity", place = val(a, ["city", "location", "area"]) || "Location not verified", risk = val(a, ["risk", "severity", "level"]) || "Unrated", cls = /high|critical/i.test(risk) ? "high" : /medium/i.test(risk) ? "medium" : ""; return `<div class="alert"><div><b>${safe(name)}</b><small>${safe(place)}</small></div><span class="badge ${cls}">${safe(risk)}</span></div>` }).join("") } catch (e) { $("count").textContent = "—"; $("high").textContent = "—"; box.innerHTML = `<div class="empty">Scam Radar temporarily unavailable.<br><small>${safe(e.message)}</small></div>` } }
     $("refresh").onclick = radar; radar();
