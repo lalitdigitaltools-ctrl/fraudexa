@@ -1402,10 +1402,10 @@
 }
 
 .fx-gauge {
-  width: 220px;
-  height: 220px;
-  max-width: 100%;
-  margin: 0 auto 18px;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+  margin: 20px auto;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -1424,17 +1424,19 @@
   border-radius: 50%;
   background: #081721;
   border: 1px solid #24413f;
+  z-index: 0;
 }
-
 .fx-gauge-inner {
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  width: 100%;
+  height: 100%;
 }
-
 .fx-gauge-inner span {
   color: #9bb5b5;
   font-size: 10px;
@@ -1445,6 +1447,7 @@
   color: var(--gauge-color);
   font-size: 48px;
   line-height: 1;
+  font-weight: 800;
 }
 
 .fx-gauge-inner small {
@@ -1455,31 +1458,65 @@
 .fx-no-score {
   padding: 45px 10px;
   color: #ffbd4a;
-  font-weight: 700;
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.4;
 }
 
 .fx-risk-badge {
   display: inline-block;
-  padding: 8px 18px;
+  padding: 10px 22px;
   border-radius: 30px;
   font-weight: 800;
-  font-size: 12px;
+  font-size: 13px;
   margin-bottom: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
 
 .fx-risk-badge.high {
   color: #ff6478;
-  background: #421b29;
+  background: rgba(255, 100, 120, 0.16);
+  border: 1px solid rgba(255, 100, 120, 0.3);
+  animation: fxRiskPulse 2s ease-in-out infinite;
+  box-shadow: 0 0 14px rgba(255, 100, 120, 0.2);
 }
-
 .fx-risk-badge.medium {
   color: #ffc65a;
-  background: #44351b;
+  background: rgba(255, 198, 90, 0.14);
+  border: 1px solid rgba(255, 198, 90, 0.3);
+  animation: fxMediumPulse 2.5s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(255, 198, 90, 0.2);
+}
+  
+@keyframes fxMediumPulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(255, 198, 90, 0.15);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(255, 198, 90, 0.45);
+    transform: scale(1.04);
+  }
+}
+.fx-risk-badge.low {
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  animation: fxLowPulse 3s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.18);
 }
 
-.fx-risk-badge.low {
-  color: #42efa2;
-  background: #123b2d;
+@keyframes fxLowPulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.15);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    transform: scale(1.03);
+  }
 }
 
 .fx-score-panel h3 {
