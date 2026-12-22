@@ -5,12 +5,19 @@ const OpenAI = require("openai");
 const multer = require("multer");
 const Razorpay = require("razorpay");
 const Tesseract = require("tesseract.js");
+const { GoogleGenAI } = require("@google/genai");
 
 dotenv.config();
+const gemini = process.env.GEMINI_API_KEY
+  ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
+  : null;
 const { initializeApp, cert } = require("firebase-admin/app");
 const { getFirestore } = require("firebase-admin/firestore");
 
-const serviceAccount = require("/etc/secrets/serviceAccountKey.json");
+const serviceAccount = require(
+  process.env.FIREBASE_SERVICE_ACCOUNT_PATH ||
+  "/etc/secrets/serviceAccountKey.json"
+);
 initializeApp({
   credential: cert(serviceAccount)
 });
@@ -41,6 +48,34 @@ const upload = multer({
             cb(new Error("Please upload a valid image."));
         }
     }
+});
+
+// Gemini API connection test
+app.get("/api/gemini-test", async (req, res) => {
+  try {
+    if (!gemini) {
+      return res.status(503).json({
+        success: false,
+        error: "Gemini API key is not configured."
+      });
+    }
+
+    const response = await gemini.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: "Reply with exactly: FRAUDEXA GEMINI CONNECTED"
+    });
+
+    return res.json({
+      success: true,
+      message: response.text
+    });
+  } catch (error) {
+    console.error("Gemini test error:", error.message);
+    return res.status(500).json({
+      success: false,
+      error: "Gemini API test failed."
+    });
+  }
 });
 
 // Basic health check
