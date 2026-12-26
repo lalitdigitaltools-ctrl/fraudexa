@@ -370,7 +370,7 @@ app.get("/api/scam-radar", async (req, res) => {
 
     const snapshot = await db
       .collection("scamRadarReports")
-      .where("status", "==", "verified")
+      .where("status", "in", ["verified", "sample"])
       .limit(50)
       .get();
 
