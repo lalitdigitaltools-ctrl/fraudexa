@@ -60,7 +60,7 @@ app.get("/api/gemini-test", async (req, res) => {
       });
     }
 
-    const response = await gemini.models.generateContent({
+                const response = await gemini.models.generateContent({
       model: "gemini-2.5-flash",
       contents: "Reply with exactly: FRAUDEXA GEMINI CONNECTED"
     });
@@ -321,12 +321,12 @@ Important Warning:`
             error.message || "Unknown error"
         );
 
-        if (error.status === 429) {
-            return res.status(503).json({
-                success: false,
-                error: "AI credits are unavailable. Please use the Free Scam Checker for now."
-            });
-        }
+ if (error.status === 429) {
+    return res.status(503).json({
+        success: false,
+        error: "AI credits are unavailable. Please use the Free Scam Checker for now."
+    });
+}       
 
         if (error.status === 401) {
             return res.status(503).json({
@@ -360,27 +360,45 @@ app.use((error, req, res, next) => {
 
     next();
 });
-// FRAUDEXA SCAM RADAR API
-const scamRadarReports = [];
+// FRAUDEXA INDIA SCAM RADAR API
+app.get("/api/scam-radar", async (req, res) => {
+  try {
+    const radiusKm = Math.min(
+      Math.max(Number(req.query.radiusKm) || 50, 1),
+      70
+    );
 
-app.get("/api/scam-radar", (req, res) => {
-  const radiusKm = Math.min(
-    Math.max(Number(req.query.radiusKm) || 50, 1),
-    70
-  );
+    const snapshot = await db
+      .collection("scamRadarReports")
+      .where("status", "==", "verified")
+      .limit(50)
+      .get();
 
-  res.json({
-    success: true,
-    feature: "Fraudexa Scam Radar",
-    message: "Scam Radar API is active",
-    radiusKm,
-    totalVerifiedAlerts: scamRadarReports.length,
-    alerts: scamRadarReports,
-    note: scamRadarReports.length
-      ? "Reports available in this server session."
-      : "No verified local scam alerts are available yet."
-  });
+    const alerts = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    res.json({
+      success: true,
+      feature: "FRAUDEXA India Scam Radar",
+      country: "India",
+      radiusKm,
+      totalVerifiedAlerts: alerts.length,
+      alerts,
+      note: alerts.length
+        ? "Verified scam alerts from India."
+        : "No verified scam alerts are available yet."
+    });
+  } catch (error) {
+    console.error("Scam Radar error:", error);
+    res.status(500).json({
+      success: false,
+      error: "Unable to load scam alerts."
+    });
+  }
 });
+
 app.post("/api/create-subscription", async (req, res) => {
   try {
     const { plan } = req.body;
