@@ -1615,7 +1615,160 @@
   }
 }
 
-  </style>
+  
+  /* FRAUDEXA White Legal & Support Footer */
+.footer-legal {
+  min-width: 180px;
+  color: #111827;
+}
+
+.footer-legal summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  padding: 8px 0;
+  color: #111827;
+}
+
+.footer-legal summary::-webkit-details-marker {
+  display: none;
+}
+
+.footer-legal summary::after {
+  content: "▼";
+  float: right;
+  color: #64748B;
+  font-size: 12px;
+}
+
+.footer-legal details[open] summary::after {
+  content: "▲";
+}
+
+.footer-legal .legal-menu {
+  display: grid;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.footer-legal .legal-menu a {
+  color: #475569;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.footer-legal .legal-menu a:hover {
+  color: #059669;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: #111827;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.footer-brand .logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: #06101c;
+  background: linear-gradient(135deg, var(--cyan), var(--blue));
+}
+
+.footer-brand,
+.footer-brand span {
+  color: #111827 !important;
+  opacity: 1 !important;
+}
+
+.footer-legal summary {
+  color: #111827 !important;
+  opacity: 1 !important;
+  font-weight: 600;
+}
+
+/* FRAUDEXA Footer Visibility Fix */
+.wrap.foot {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border-top: 1px solid #e5e7eb;
+  padding: 28px 20px !important;
+}
+
+.footer-brand {
+  color: #111827 !important;
+  opacity: 1 !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.footer-brand span {
+  color: #111827 !important;
+  opacity: 1 !important;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.footer-brand .logo {
+  opacity: 1 !important;
+}
+
+.footer-legal summary {
+  color: #111827 !important;
+  opacity: 1 !important;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.footer-legal .legal-menu a {
+  color: #475569 !important;
+  opacity: 1 !important;
+}
+
+.footer-legal .legal-menu a:hover {
+  color: #059669 !important;
+}
+
+/* Legal & Support - Clear Text */
+.footer-legal summary {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+  font-size: 16px;
+}
+
+.footer-legal .legal-menu a {
+  color: #60A5FA !important;
+  opacity: 1 !important;
+}
+
+.footer-legal .legal-menu a:hover {
+  color: #34D399 !important;
+}
+
+/* FRAUDEXA Footer Brand Highlight */
+.footer-brand {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 12px rgba(96, 165, 250, 0.30);
+}
+
+.footer-brand span:not(.logo) {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+</style>
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8969617369516532"
      crossorigin="anonymous"></script>
@@ -1788,6 +1941,7 @@
 </button>
       </div>
       <div>© <span id="year"></span> Fraudexa. Stay alert. Stay safe.</div>
+      
       <div>Awareness tool only—not a guarantee or official investigation.</div>
     </div>
   </footer>
@@ -1999,6 +2153,22 @@ import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/fi
           </ul>
           <button class="btn ghost" onclick="window.location.href='login.html?plan=business'">Choose Business</button>
       </div>
+      <div class="footer-legal">
+        <div class="footer-brand">
+  <div class="logo">F</div>
+  <span>FRAUDEXA</span>
+</div>
+  <details>
+    <summary>Legal &amp; Support</summary>
+    <nav class="legal-menu">
+      <a href="/legal-support.html" target="_blank" rel="noopener noreferrer">Legal &amp; Support</a>
+      <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      <a href="/terms-of-use.html" target="_blank" rel="noopener noreferrer">Terms of Use</a>
+      <a href="/refund-policy.html" target="_blank" rel="noopener noreferrer">Refund Policy</a>
+      <a href="/contact-us.html" target="_blank" rel="noopener noreferrer">Contact Us</a>
+    </nav>
+  </details>
+</div>              
     </div>
   </section>
   <script>
