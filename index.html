@@ -1889,7 +1889,24 @@
           <div class="stats">
             <div class="stat"><strong id="count">—</strong><small>Alerts returned</small></div>
             <div class="stat"><strong id="high">—</strong><small>High risk labels</small></div>
-            <div class="stat"><strong>India</strong><small>Safety resources</small></div>
+            <div class="stat">
+  <label for="radarState"><strong>Select State</strong></label>
+  <select id="radarState">
+    <option value="">Choose State</option>
+    <option value="Gujarat">Gujarat</option>
+    <option value="Maharashtra">Maharashtra</option>
+    <option value="Bihar">Bihar</option>
+    <option value="Uttar Pradesh">Uttar Pradesh</option>
+    <option value="Madhya Pradesh">Madhya Pradesh</option>
+    <option value="West Bengal">West Bengal</option>
+    <option value="Rajasthan">Rajasthan</option>
+    <option value="Delhi">Delhi</option>
+    <option value="Punjab">Punjab</option>
+    <option value="Haryana">Haryana</option>
+    <option value="Other">Other States</option>
+  </select>
+  <small>Safety resources by state</small>
+</div>
           </div>
           <div class="alerts" id="alerts">
             <div class="empty">Loading available alerts…</div>
@@ -2105,6 +2122,7 @@ import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/fi
   };
 }
     $("analyze").onclick = async () => { const msg = $("message").value.trim(), file = $("image").files[0]; if (mode === "message" && !msg) { $("message").focus(); return } if (mode === "image" && !file) return; const form = new FormData(); if (msg) form.append("message", msg); if (mode === "image" && file) form.append("image", file); const b = $("analyze"); b.disabled = true; b.textContent = "Analyzing…"; $("result").innerHTML = "Connecting to Fraudexa analysis service…"; $("result").classList.add("show"); try { const res = await fetch(API + (mode === "image" ? "/api/analyze" : "/api/analyze-free"), { method: "POST", body: form }); const raw = await res.text(); let data; try { data = JSON.parse(raw) } catch { data = { message: raw } } if (!res.ok) throw Error(val(data, ["error", "message"]) || `Server error (${res.status})`); showResult(data) } catch (e) { $("result").innerHTML = `<b style="color:var(--red)">Analysis could not be completed.</b><p>${safe(e.message || "Please try again later.")}</p><p class="hint">The backend may be waking up or temporarily unavailable. Retry in a moment.</p>` } finally { b.disabled = false; b.textContent = "Analyze now →" } };
+  
     async function radar() { const box = $("alerts"); box.innerHTML = '<div class="empty">Loading alerts…</div>'; try { const res = await fetch(API + "/api/scam-radar?radiusKm=50"); if (!res.ok) throw Error(`Server error (${res.status})`); const d = await res.json(), arr = Array.isArray(d) ? d : (d.alerts || d.reports || []); $("count").textContent = arr.length; $("high").textContent = arr.filter(a => /high|critical/i.test(String(a.risk || a.severity || a.level || ""))).length; if (!arr.length) { box.innerHTML = '<div class="empty">No alerts were returned right now.<br><small>This does not mean there are no scams in your area.</small></div>'; return } box.innerHTML = arr.slice(0, 12).map(a => { const name = val(a, ["title", "type", "scamType", "category"]) || "Reported suspicious activity", place = val(a, ["city", "location", "area"]) || "Location not verified", risk = val(a, ["risk", "severity", "level"]) || "Unrated", cls = /high|critical/i.test(risk) ? "high" : /medium/i.test(risk) ? "medium" : ""; return `<div class="alert"><div><b>${safe(name)}</b><small>${safe(place)}</small></div><span class="badge ${cls}">${safe(risk)}</span></div>` }).join("") } catch (e) { $("count").textContent = "—"; $("high").textContent = "—"; box.innerHTML = `<div class="empty">Scam Radar temporarily unavailable.<br><small>${safe(e.message)}</small></div>` } }
     $("refresh").onclick = radar; radar();
 

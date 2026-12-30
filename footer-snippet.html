@@ -1,0 +1,25 @@
+<!-- Paste inside the existing footer, keeping all current footer content. -->
+<div class="footer-legal">
+  <details>
+    <summary>Legal &amp; Support</summary>
+    <nav class="legal-menu" aria-label="Legal and support">
+      <a href="/legal-support.html">Legal &amp; Support</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/terms-of-use.html">Terms of Use</a>
+      <a href="/refund-policy.html">Refund Policy</a>
+      <a href="/contact-us.html">Contact Us</a>
+    </nav>
+  </details>
+</div>
+
+<!-- Add this CSS before the closing </style> in index.html -->
+<style>
+.footer-legal{min-width:180px;color:#111827}
+.footer-legal summary{cursor:pointer;list-style:none;font-weight:600;padding:8px 0;color:#111827}
+.footer-legal summary::-webkit-details-marker{display:none}
+.footer-legal summary::after{content:"⌄";float:right;color:#64748b;font-size:18px}
+.footer-legal details[open] summary::after{content:"⌃"}
+.footer-legal .legal-menu{display:grid;gap:12px;padding:12px 0}
+.footer-legal .legal-menu a{color:#475569;text-decoration:none;font-size:13px}
+.footer-legal .legal-menu a:hover{color:#059669}
+</style>

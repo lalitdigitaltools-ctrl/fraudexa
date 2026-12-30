@@ -360,41 +360,105 @@ app.use((error, req, res, next) => {
 
     next();
 });
-// FRAUDEXA INDIA SCAM RADAR API
+
+// FRAUDEXA INDIA STATE-WISE VERIFIED SCAM RADAR API
 app.get("/api/scam-radar", async (req, res) => {
   try {
+    const allowedStates = [
+      "Gujarat",
+      "Rajasthan",
+      "Delhi",
+      "Maharashtra",
+      "Bihar",
+      "Uttar Pradesh",
+      "Madhya Pradesh",
+      "West Bengal",
+      "Punjab",
+      "Haryana",
+      "Other"
+    ];
+
+    const state = String(req.query.state || "").trim();
     const radiusKm = Math.min(
       Math.max(Number(req.query.radiusKm) || 50, 1),
       70
     );
 
+    if (!state || !allowedStates.includes(state)) {
+      return res.status(400).json({
+        success: false,
+        error: "Please select a valid Indian state."
+      });
+    }
+
     const snapshot = await db
       .collection("scamRadarReports")
-      .where("status", "in", ["verified", "sample"])
-      .limit(50)
+      .where("status", "==", "verified")
+      .where("state", "==", state)
+      .limit(100)
       .get();
 
-    const alerts = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }));
+    const alerts = snapshot.docs
+      .map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }))
+      .filter(alert => {
+        const reportState = String(
+          alert.state || alert.stateName || ""
+        ).trim().toLowerCase();
 
-    res.json({
+        const status = String(alert.status || "")
+          .trim()
+          .toLowerCase();
+
+        const alertType = String(alert.alertType || "")
+          .trim()
+          .toLowerCase();
+
+        const source = String(alert.source || "")
+          .trim()
+          .toLowerCase();
+
+        // Only genuine verified reports are eligible.
+        if (status !== "verified") return false;
+        if (alertType === "educational") return false;
+        if (status === "sample") return false;
+        if (source.includes("demo")) return false;
+
+        return reportState === state.toLowerCase();
+      })
+      .sort((a, b) => {
+        const dateA = new Date(
+          a.createdAt || a.date || a.reportedAt || 0
+        ).getTime();
+
+        const dateB = new Date(
+          b.createdAt || b.date || b.reportedAt || 0
+        ).getTime();
+
+        return dateB - dateA;
+      });
+
+    return res.json({
       success: true,
-      feature: "FRAUDEXA India Scam Radar",
+      feature: "FRAUDEXA State-wise Verified Scam Radar",
       country: "India",
+      selectedState: state,
       radiusKm,
       totalVerifiedAlerts: alerts.length,
       alerts,
       note: alerts.length
-        ? "Verified scam alerts from India."
-        : "No verified scam alerts are available yet."
+        ? `Verified fraud reports available for ${state}.`
+        : `No verified fraud reports are available for ${state} yet.`
     });
+
   } catch (error) {
-    console.error("Scam Radar error:", error);
-    res.status(500).json({
+    console.error("State-wise Scam Radar error:", error);
+
+    return res.status(500).json({
       success: false,
-      error: "Unable to load scam alerts."
+      error: "Unable to load fraud alerts."
     });
   }
 });
