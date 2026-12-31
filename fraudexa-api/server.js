@@ -498,6 +498,64 @@ app.post("/api/create-subscription", async (req, res) => {
     });
   }
 });
+// ==================================
+// FRAUDEXA LIVE CYBER SCAM NEWS API
+// ==================================
+
+app.get("/api/news/cyber", async (req, res) => {
+  try {
+    const state = req.query.state || "India";
+
+    const apiKey = process.env.NEWSDATA_API_KEY;
+
+    if (!apiKey) {
+      return res.status(500).json({
+        success: false,
+        error: "NewsData API key missing"
+      });
+    }
+
+    const query = `${state} cyber fraud OR scam OR phishing OR online fraud`;
+
+    const url = new URL("https://newsdata.io/api/1/latest");
+
+    url.searchParams.set("apikey", apiKey);
+    url.searchParams.set("q", query);
+    url.searchParams.set("country", "in");
+    url.searchParams.set("language", "en");
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error(`NewsData API error: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    res.json({
+      success: true,
+      state: state,
+      totalResults: data.totalResults || 0,
+      results: (data.results || []).map(news => ({
+        title: news.title,
+        description: news.description,
+        link: news.link,
+        source: news.source_name,
+        image: news.image_url,
+        publishedAt: news.pubDate
+      }))
+    });
+
+  } catch (error) {
+    console.error("Cyber News Error:", error.message);
+
+    res.status(500).json({
+      success: false,
+      error: "Unable to fetch live cyber news"
+    });
+  }
+});
+
 app.listen(PORT, () => {
     console.log(`Fraudexa API running on http://localhost:${PORT}`);
 });
