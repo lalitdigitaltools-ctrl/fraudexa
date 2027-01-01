@@ -2126,8 +2126,152 @@ import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/fi
 }
     $("analyze").onclick = async () => { const msg = $("message").value.trim(), file = $("image").files[0]; if (mode === "message" && !msg) { $("message").focus(); return } if (mode === "image" && !file) return; const form = new FormData(); if (msg) form.append("message", msg); if (mode === "image" && file) form.append("image", file); const b = $("analyze"); b.disabled = true; b.textContent = "Analyzing…"; $("result").innerHTML = "Connecting to Fraudexa analysis service…"; $("result").classList.add("show"); try { const res = await fetch(API + (mode === "image" ? "/api/analyze" : "/api/analyze-free"), { method: "POST", body: form }); const raw = await res.text(); let data; try { data = JSON.parse(raw) } catch { data = { message: raw } } if (!res.ok) throw Error(val(data, ["error", "message"]) || `Server error (${res.status})`); showResult(data) } catch (e) { $("result").innerHTML = `<b style="color:var(--red)">Analysis could not be completed.</b><p>${safe(e.message || "Please try again later.")}</p><p class="hint">The backend may be waking up or temporarily unavailable. Retry in a moment.</p>` } finally { b.disabled = false; b.textContent = "Analyze now →" } };
   
-    async function radar() { const box = $("alerts"); box.innerHTML = '<div class="empty">Loading alerts…</div>'; try { const res = await fetch(API + "/api/scam-radar?radiusKm=50"); if (!res.ok) throw Error(`Server error (${res.status})`); const d = await res.json(), arr = Array.isArray(d) ? d : (d.alerts || d.reports || []); $("count").textContent = arr.length; $("high").textContent = arr.filter(a => /high|critical/i.test(String(a.risk || a.severity || a.level || ""))).length; if (!arr.length) { box.innerHTML = '<div class="empty">No alerts were returned right now.<br><small>This does not mean there are no scams in your area.</small></div>'; return } box.innerHTML = arr.slice(0, 12).map(a => { const name = val(a, ["title", "type", "scamType", "category"]) || "Reported suspicious activity", place = val(a, ["city", "location", "area"]) || "Location not verified", risk = val(a, ["risk", "severity", "level"]) || "Unrated", cls = /high|critical/i.test(risk) ? "high" : /medium/i.test(risk) ? "medium" : ""; return `<div class="alert"><div><b>${safe(name)}</b><small>${safe(place)}</small></div><span class="badge ${cls}">${safe(risk)}</span></div>` }).join("") } catch (e) { $("count").textContent = "—"; $("high").textContent = "—"; box.innerHTML = `<div class="empty">Scam Radar temporarily unavailable.<br><small>${safe(e.message)}</small></div>` } }
-    $("refresh").onclick = radar; radar();
+    async function radar() {
+  const box = document.getElementById("alerts");
+  const count = document.getElementById("count");
+  const high = document.getElementById("high");
+  const stateSelect = document.getElementById("radarState");
+
+  if (!box) return;
+
+  box.innerHTML =
+    '<div class="empty">Loading latest scam alerts...</div>';
+
+  try {
+    const selectedState = stateSelect?.value || "";
+
+    const params = new URLSearchParams({
+      radiusKm: "50"
+    });
+
+    if (selectedState) {
+      params.set("state", selectedState);
+    }
+
+  const controller = new AbortController();
+
+const timeout = setTimeout(() => {
+  controller.abort();
+}, 65000);
+
+let d;
+
+try {
+  const response = await fetch(
+    API + "/api/scan-radar?radiusKm=50",
+    { signal: controller.signal }
+  );
+
+  if (!response.ok) {
+    throw new Error("Server error: " + response.status);
+  }
+
+  d = await response.json();
+
+} catch (error) {
+  if (error.name === "AbortError") {
+    throw new Error("Radar API timed out. Please retry.");
+  }
+  throw error;
+} finally {
+  clearTimeout(timeout);
+}
+
+const arr = Array.isArray(d)
+  ? d
+  : (d.alerts || d.reports || []);
+
+    const alerts = Array.isArray(data.alerts)
+      ? data.alerts
+      : Array.isArray(data.reports)
+        ? data.reports
+        : [];
+
+    const getValue = (obj, keys) => {
+      for (const key of keys) {
+        if (obj[key] != null && obj[key] !== "") {
+          return String(obj[key]);
+        }
+      }
+      return "";
+    };
+
+    const safeText = (value) => {
+      const el = document.createElement("span");
+      el.textContent = String(value ?? "");
+      return el.innerHTML;
+    };
+
+    const highRisk = alerts.filter(a =>
+      /high|critical/i.test(
+        getValue(a, ["risk", "severity", "level"])
+      )
+    ).length;
+
+    count.textContent = alerts.length;
+    high.textContent = highRisk;
+
+    if (!alerts.length) {
+      box.innerHTML =
+        '<div class="empty">No alerts returned right now.' +
+        '<br><small>An empty feed does not mean an area is scam-free.</small></div>';
+      return;
+    }
+
+    box.innerHTML = alerts.slice(0, 12).map(a => {
+      const name = getValue(a, [
+        "title", "type", "scamType", "category"
+      ]) || "Reported suspicious activity";
+
+      const location = getValue(a, [
+        "city", "location", "area", "state"
+      ]) || "Location not verified";
+
+      const risk = getValue(a, [
+        "risk", "severity", "level"
+      ]) || "Unrated";
+
+      const cls = /high|critical/i.test(risk)
+        ? "high"
+        : /medium/i.test(risk)
+          ? "medium"
+          : "";
+
+      return `
+        <div class="alert">
+          <div>
+            <b>${safeText(name)}</b>
+            <small>${safeText(location)}</small>
+          </div>
+          <span class="badge ${cls}">
+            ${safeText(risk)}
+          </span>
+        </div>
+      `;
+    }).join("");
+
+  } catch (error) {
+    count.textContent = "—";
+    high.textContent = "—";
+
+    box.innerHTML = `
+      <div class="empty">
+        Scam Radar temporarily unavailable.
+        <br><small>${safeText(error.message)}</small>
+      </div>
+    `;
+  }
+}
+
+document.getElementById("refresh")?.addEventListener(
+  "click", radar
+);
+
+document.getElementById("radarState")?.addEventListener(
+  "change", radar
+);
+
+radar();
 
   </script>
   <section id="pricing" class="section">

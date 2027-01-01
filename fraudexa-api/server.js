@@ -500,11 +500,15 @@ app.post("/api/create-subscription", async (req, res) => {
 });
 // ==================================
 // FRAUDEXA LIVE CYBER SCAM NEWS API
+// Improved State-wise News Filtering
 // ==================================
 
 app.get("/api/news/cyber", async (req, res) => {
   try {
-    const state = req.query.state || "India";
+    const state = String(req.query.state || "India")
+      .trim()
+      .replace(/[^a-zA-Z\s-]/g, "")
+      .slice(0, 40) || "India";
 
     const apiKey = process.env.NEWSDATA_API_KEY;
 
@@ -515,7 +519,12 @@ app.get("/api/news/cyber", async (req, res) => {
       });
     }
 
-    const query = `${state} cyber fraud OR scam OR phishing OR online fraud`;
+    const cyberQuery =
+      '(cyber OR fraud OR scam OR phishing OR "online fraud" OR "digital arrest" OR "UPI fraud" OR "OTP fraud" OR "investment scam")';
+
+    const query = state.toLowerCase() === "india"
+      ? cyberQuery
+      : `"${state}" AND ${cyberQuery}`;
 
     const url = new URL("https://newsdata.io/api/1/latest");
 
@@ -524,7 +533,9 @@ app.get("/api/news/cyber", async (req, res) => {
     url.searchParams.set("country", "in");
     url.searchParams.set("language", "en");
 
-    const response = await fetch(url);
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(15000)
+    });
 
     if (!response.ok) {
       throw new Error(`NewsData API error: ${response.status}`);
@@ -532,30 +543,64 @@ app.get("/api/news/cyber", async (req, res) => {
 
     const data = await response.json();
 
-    res.json({
+    if (data.status === "error") {
+      throw new Error("NewsData returned an API error");
+    }
+
+    const cyberPattern =
+      /cyber|fraud|scam|phish|digital arrest|upi|otp|online crime|identity theft|investment scam/i;
+
+    const results = (data.results || [])
+      .filter(news => {
+        const text = [
+          news.title,
+          news.description,
+          news.content,
+          ...(Array.isArray(news.keywords) ? news.keywords : [])
+        ].filter(Boolean).join(" ");
+
+        const isCyberRelated = cyberPattern.test(text);
+
+        const isStateRelated =
+          state.toLowerCase() === "india" ||
+          text.toLowerCase().includes(state.toLowerCase());
+
+        return isCyberRelated && isStateRelated;
+      })
+      .map(news => ({
+        title: news.title || "Untitled News",
+        description: news.description || "",
+        link: news.link || "",
+        source: news.source_name || news.source_id || "Unknown",
+        image: news.image_url || null,
+        publishedAt: news.pubDate || null
+      }));
+
+    return res.json({
       success: true,
       state: state,
-      totalResults: data.totalResults || 0,
-      results: (data.results || []).map(news => ({
-        title: news.title,
-        description: news.description,
-        link: news.link,
-        source: news.source_name,
-        image: news.image_url,
-        publishedAt: news.pubDate
-      }))
+      totalResults: results.length,
+      rawTotalResults: data.totalResults || 0,
+      filterMode: "cyber_keyword_and_state_match",
+      results
     });
 
   } catch (error) {
     console.error("Cyber News Error:", error.message);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       error: "Unable to fetch live cyber news"
     });
   }
 });
 
+// ==================================
+// START FRAUDEXA API SERVER
+// ==================================
+
 app.listen(PORT, () => {
-    console.log(`Fraudexa API running on http://localhost:${PORT}`);
+  console.log(
+    `FRAUDEXA API running on http://localhost:${PORT}`
+  );
 });
