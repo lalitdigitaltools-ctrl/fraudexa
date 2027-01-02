@@ -2158,9 +2158,15 @@ let d;
 
 try {
   const response = await fetch(
-    API + "/api/scan-radar?radiusKm=50",
-    { signal: controller.signal }
-  );
+  `${API}/api/scam-radar?${params.toString()}`,
+  {
+    method: "GET",
+    headers: {
+      "Accept": "application/json"
+    },
+    signal: controller.signal
+  }
+);
 
   if (!response.ok) {
     throw new Error("Server error: " + response.status);
